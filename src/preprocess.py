@@ -6,7 +6,11 @@ Raw files are only read, never changed.
 Run from the project root:   python src/preprocess.py
 """
 import argparse
+import csv
+import hashlib
+import json
 from collections import Counter, namedtuple
+from pathlib import Path
 
 from inspect_data import (ATTACHABLE, DEFAULT_PATH, TAG_PATTERN, is_punct_only, parse_articles,
                           read_raw, split_lines)
@@ -21,7 +25,7 @@ class DecisionLog:
     def __init__(self):
         self.counts = Counter()
         self.examples = {}
-        self.notes = []
+        self.notes = {}
 
     def record(self, key, line=None, n=1):
         self.counts[key] += n
@@ -35,8 +39,9 @@ class DecisionLog:
         for key in keys:
             self.counts[key] += 0
 
-    def note(self, text):
-        self.notes.append(text)
+    def note(self, key, text):
+        """Attach a short remark to a log entry (for example which article was dropped)."""
+        self.notes.setdefault(key, []).append(text)
 
 
 # ----------------------------------------------------------------------------------------
@@ -50,7 +55,7 @@ def drop_duplicate_articles(articles, log):
         if key in first_seen:
             log.record("D8 drop duplicate article", article["line"])
             log.record("D8 tokens in dropped articles", n=len(article["title"]) + len(article["body"]))
-            log.note(f"D8: {article['id']} has the same body as {first_seen[key]} and was dropped")
+            log.note("D8 drop duplicate article", f"{article['id']} has the same body as {first_seen[key]}")
             continue
         first_seen[key] = article["id"]
         kept.append(article)
@@ -241,8 +246,9 @@ def print_log(log):
     for key in sorted(log.counts):
         lines = ", ".join(str(n) for n in log.examples.get(key, []))
         print(f"{key:<68}{log.counts[key]:>9,}  {lines}")
-    for text in log.notes:
-        print("Note:", text)
+    for key in sorted(log.notes):
+        for text in log.notes[key]:
+            print(f"Note ({key}): {text}")
 
 
 def check_cleaned(cleaned):
@@ -255,12 +261,58 @@ def check_cleaned(cleaned):
                 assert token.word[0] not in ATTACHABLE and token.word[-1] not in ATTACHABLE, token
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Preprocess the raw WIC corpus.")
-    parser.add_argument("path", nargs="?", default=DEFAULT_PATH, help="WIC file (.gz or plain)")
-    args = parser.parse_args()
+# ----------------------------------------------------------------------------------------
+# Output files
+# ----------------------------------------------------------------------------------------
+def build_records(sentences):
+    """Give every kept sentence an id and turn it into a plain record (words and tags as lists)."""
+    records = []
+    for number, sentence in enumerate(sentences, start=1):
+        tokens = sentence["tokens"]
+        records.append({"sentence_id": number, "article_id": sentence["article_id"],
+                        "part": sentence["part"], "first_line": tokens[0].line,
+                        "words": [t.word for t in tokens], "tags": [t.tag for t in tokens]})
+    return records
 
-    lines = split_lines(read_raw(args.path))
+
+def check_records(records):
+    """Every sentence has as many words as tags, and sentence ids are unique."""
+    assert len({r["sentence_id"] for r in records}) == len(records)
+    for record in records:
+        assert len(record["words"]) == len(record["tags"]) > 0, record["sentence_id"]
+
+
+def write_sentences_json(records, path):
+    """Write a JSON array with one sentence per line (valid JSON, and easy to compare line by line)."""
+    body = ",\n".join(json.dumps(record, ensure_ascii=False) for record in records)
+    Path(path).write_text("[\n" + body + "\n]\n", encoding="utf-8")
+
+
+def write_log_csv(log, path):
+    """One row per decision step: decision id, action, count, first example lines, note."""
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["decision", "action", "count", "example_lines", "note"])
+        for key in sorted(log.counts):
+            decision, action = key.split(" ", 1)
+            examples = "; ".join(str(n) for n in log.examples.get(key, []))
+            writer.writerow([decision, action, log.counts[key], examples, " | ".join(log.notes.get(key, []))])
+
+
+def write_summary_csv(summary, path):
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["measure", "value"])
+        writer.writerows(summary)
+
+
+def sha256_of(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run_pipeline(path):
+    """Run every preprocessing step on the raw file. Returns (log, summary rows, sentence records)."""
+    lines = split_lines(read_raw(path))
     articles, problems = parse_articles(lines)
     assert not problems, f"unexpected file structure: {problems[:3]}"
     raw_tokens = sum(len(a["title"]) + len(a["body"]) for a in articles)
@@ -269,19 +321,53 @@ def main():
     log.declare("D9 kept sentences without a final full stop")
     kept, cleaned = run_cleaning(articles, log)
     check_cleaned(cleaned)
-    after_cleaning = sum(len(i["tokens"]) for i in cleaned)
+    after_cleaning = sum(len(item["tokens"]) for item in cleaned)
     sentences = run_sentences(cleaned, log)
     check_sentences(sentences)
+    records = build_records(sentences)
+    check_records(records)
 
-    print(f"Articles read: {len(articles):,} | kept: {len(kept):,}")
-    print(f"Word lines in the raw file: {raw_tokens:,}")
-    print(f"Tokens after D8 and D2-D5: {after_cleaning:,}")
-    n_tokens = sum(len(s["tokens"]) for s in sentences)
-    tags = Counter(t.tag for s in sentences for t in s["tokens"])
-    print(f"Sentences kept: {len(sentences):,} | tokens kept: {n_tokens:,} | tags used: {len(tags)}")
-    print(f"Articles with at least one sentence: {len({s['article_id'] for s in sentences}):,}")
+    words = [w for r in records for w in r["words"]]
+    tags = {t for r in records for t in r["tags"]}
+    summary = [
+        ("Articles read", len(articles)),
+        ("Articles kept", len(kept)),
+        ("Word lines in the raw file", raw_tokens),
+        ("Tokens after D8 and D2-D5", after_cleaning),
+        ("Sentences found (D9)", log.counts["D9 sentences found (before D6)"]),
+        ("Sentences removed (D6)", log.counts["D6 sentences removed"]),
+        ("Sentences kept", len(records)),
+        ("Tokens kept", len(words)),
+        ("Word types kept", len(set(words))),
+        ("Tags used", len(tags)),
+    ]
+    return log, summary, records
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Preprocess the raw WIC corpus.")
+    parser.add_argument("path", nargs="?", default=DEFAULT_PATH, help="WIC file (.gz or plain)")
+    parser.add_argument("--processed-dir", default="data/processed", help="where the sentence file is written")
+    parser.add_argument("--stats-dir", default="results/statistics", help="where the log and summary are written")
+    args = parser.parse_args()
+
+    log, summary, records = run_pipeline(args.path)
+
+    processed_dir, stats_dir = Path(args.processed_dir), Path(args.stats_dir)
+    processed_dir.mkdir(parents=True, exist_ok=True)
+    stats_dir.mkdir(parents=True, exist_ok=True)
+    sentences_path = processed_dir / "all_sentences.json"
+    write_sentences_json(records, sentences_path)
+    write_log_csv(log, stats_dir / "preprocessing_log.csv")
+    write_summary_csv(summary, stats_dir / "preprocessing_summary.csv")
+
+    for measure, value in summary:
+        print(f"{measure:<30}{value:>10,}")
     print()
     print_log(log)
+    print()
+    print(f"Wrote {sentences_path}, {stats_dir / 'preprocessing_log.csv'} and {stats_dir / 'preprocessing_summary.csv'}")
+    print("SHA-256 of all_sentences.json:", sha256_of(sentences_path))
 
 
 if __name__ == "__main__":
