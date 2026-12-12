@@ -35,9 +35,7 @@ PUNCT_CHARS = set("፡።፣፤፥፦፧፨\"/-!.$:?,;'()[]")
 ATTACHABLE = set("፡።፣፤፥፦፧፨\"!?")
 
 
-# ----------------------------------------------------------------------------------------
 # Reading and classifying lines
-# ----------------------------------------------------------------------------------------
 def read_raw(path):
     """Return the file's bytes. Works for .gz files and plain text files."""
     path = Path(path)
@@ -93,9 +91,7 @@ def find_control_characters(lines):
     return found
 
 
-# ----------------------------------------------------------------------------------------
 # Articles and tokens
-# ----------------------------------------------------------------------------------------
 def parse_articles(lines):
     """Group the lines into articles and check that every article has the same shape.
 
@@ -190,9 +186,7 @@ def has_control_char(text):
     return any(0x80 <= ord(ch) <= 0x9F for ch in text)
 
 
-# ----------------------------------------------------------------------------------------
 # Collecting every finding in one dictionary
-# ----------------------------------------------------------------------------------------
 def collect_facts(path):
     """Read the corpus and compute every number that the console output and the files use."""
     raw = read_raw(path)
@@ -313,9 +307,7 @@ def build_anomaly_rows(located):
     return rows
 
 
-# ----------------------------------------------------------------------------------------
 # Console output
-# ----------------------------------------------------------------------------------------
 def show_examples(title, items, limit=5):
     """Print a count and a few examples, each with its line number in the raw file."""
     print(f"{title}: {len(items):,}")
@@ -342,7 +334,7 @@ def print_console(facts):
     for number, column, bad, c1 in facts["control"]:
         print(f"  line {number:>7}, column {column}: invalid bytes={bad}, control chars={c1}")
 
-    # ---- articles and tags ----
+    # articles and tags
     articles = facts["articles"]
     print("\nArticles:", len(articles), "| unique ids:", len({a["id"] for a in articles}))
     print("Structure problems found:", len(facts["problems"]))
@@ -423,9 +415,9 @@ def print_console(facts):
           f"({facts['ambiguous'] / facts['types'] * 100:.1f}%)")
 
 
-# ----------------------------------------------------------------------------------------
+
 # Output files
-# ----------------------------------------------------------------------------------------
+
 def write_malformed_csv(facts, path):
     """Write one row per malformed or anomalous token. A token can appear under more than one category."""
     fields = ["line_number", "article_id", "part", "category", "word", "tag",
