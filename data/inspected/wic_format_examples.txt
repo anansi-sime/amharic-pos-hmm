@@ -1,0 +1,257 @@
+==========================================================================================
+1. The start of the file (first article)
+Markup lines start with '<'. Word lines have three tab-separated columns: word, tag, transliteration.
+------------------------------------------------------------------------------------------
+   L     1: <doc id="mes01a1.htm">
+   L     2: <title>
+   L     3: ልዩ<TAB>ADJ<TAB>lyu
+   L     4: ዞኑ<TAB>N<TAB>zonu
+   L     5: ያስገነባቸው<TAB>VREL<TAB>yasgenebacew
+   L     6: ፕሮጀክቶች<TAB>N<TAB>projektoc
+   L     7: 50ሺ<TAB>NUMCR<TAB>50xi
+   L     8: ነዋሪዎችን<TAB>N<TAB>newariwocn
+   L     9: ተጠቃሚ<TAB>ADJ<TAB>teTeqami
+   L    10: አደረጉ<TAB>V<TAB>aderegu
+   L    11: ።<TAB>PUNC<TAB>::
+   L    12: </title>
+   L    13: <dateline place="አዳማ" month="መስከረም" date="1/1994/(WIC)/" />
+   L    14: በአዳማ<TAB>NP<TAB>beadama
+   L    15: ልዩ<TAB>ADJ<TAB>lyu
+   L    16: ዞን<TAB>N<TAB>zon
+   L    17: በተጠናቀቀው<TAB>VP<TAB>beteTenaqeqew
+   L    18: የበጀት<TAB>NP<TAB>yebejet
+   L    19: አመት<TAB>N<TAB>amet
+   L    20: በ6.8ሚሊየን<TAB>NUMP<TAB>be6.8miliyen
+   L    21: ብር<TAB>N<TAB>br
+   L    22: ከተጀመሩት<TAB>VP<TAB>ketejemerut
+   L    23: 12<TAB>NUMCR<TAB>12
+   L    24: ፕሮጀክቶች<TAB>N<TAB>projektoc
+   L    25: መካከል<TAB>PREP<TAB>mekakel
+   L    26: አብዛኞቹ<TAB>ADJ<TAB>abzaNocu
+
+==========================================================================================
+2. An article boundary
+No closing </doc> tag exists: an article ends where the next <doc ...> line starts.
+------------------------------------------------------------------------------------------
+   L   181: የምትጋለጥ<TAB>VREL<TAB>yemtgaleT
+   L   182: መሆኑ<TAB>VN<TAB>mehonu
+   L   183: ይታወሳል<TAB>V<TAB>ytawesal
+   L   184: ።<TAB>PUNC<TAB>::
+   L   185: <doc id="mes02a1.htm">
+   L   186: <title>
+   L   187: ፕሬዚዳንቱ<TAB>N<TAB>prEzidantu
+   L   188: ፣<TAB>PUNC<TAB>,
+   L   189: ተቅላይ<TAB>ADJ<TAB>teqlay
+
+==========================================================================================
+3. Irregular <dateline> lines
+12 of 1065 datelines differ from the standard format (missing spaces between attributes, spaces around '=', or Latin-script place names).
+------------------------------------------------------------------------------------------
+>> L153010: <dateline place="aysaita"month="yekatit" date="8/1994/(WIC)/" />
+
+>> L155093: <dateline place="bahrdar"month="yekatit"date="10/1994/(WIC)/" />
+
+>> L155313: <dateline place="meqelE"month="yekatit"date="11/1994/(WIC)/" />
+
+==========================================================================================
+4. Titles whose last token fuses words with the sentence-final stop
+The last token of the title is tagged PUNC but contains words and '።' separated by spaces.
+------------------------------------------------------------------------------------------
+   L 70456: ኮሚኒቲ<TAB>N<TAB>kominiti
+   L 70457: እንደገና<TAB>ADV<TAB>Indegena
+>> L 70458: ተዋቀረ ።<TAB>PUNC<TAB>tewaqere ::
+   L 70459: </title>
+
+   L145883: <doc id="tir28a02.htm">
+   L145884: <title>
+>> L145885: በቤንሻንጉል ጉሙዝ የተቋረጡ የመንገድ ስራዎች በ110 ሚሊየን ብር ወጪ ግንባታቸው ቀጠለ ።<TAB>PUNC<TAB>bebEnxangul gumuz yeteqWareTu yemenged srawoc be110 miliyen br weCi gnbatacew qeTele ::
+   L145886: </title>
+
+   L146195: <doc id="tir28a05.htm">
+   L146196: <title>
+>> L146197: ኢዴፖ በድንበር ግጭት አፈታት ላይ ተቃውሞውን እንደሚያሰማ ጠቆመ ።<TAB>PUNC<TAB>idEpo bednber gCt afetat lay teqawmown Indemiyasema Teqome ::
+   L146198: </title>
+
+   L155841: ትኩረት<TAB>N<TAB>tkuret
+   L155842: ይሰጣ<TAB>V<TAB>yseTa
+>> L155843: ል ።<TAB>PUNC<TAB>l ::
+   L155844: </title>
+
+==========================================================================================
+5. Lines with only two columns
+Most are numbers at the end of an article; one is '።' with its transliteration in the tag column.
+------------------------------------------------------------------------------------------
+   L 10940: ተችሏል<TAB>V<TAB>teclWal
+>> L 10941: ።<TAB>::
+   L 10942: <doc id="mes17a3.htm">
+
+   L 34242: ።<TAB>PUNC<TAB>::
+>> L 34243: 1 298<TAB>1 298
+   L 34244: <doc id="tik10a3.htm">
+
+   L 42942: ።<TAB>PUNC<TAB>::
+>> L 42943: 1<TAB>1
+   L 42944: <doc id="tik18a1.htm">
+
+==========================================================================================
+6. Lines with control characters
+Invalid UTF-8 bytes (shown as U+FFFD) sit in column 3; column 1 holds a control character on the same line.
+------------------------------------------------------------------------------------------
+   L 16730: \x93<TAB>PUNC<TAB>�
+   L 16744: \x93<TAB>PUNC<TAB>�
+   L 29650: ከጎበ\x97ቸው<TAB>VP<TAB>kegobe�cew
+   L 30565: ይጎበ\x97ቸዋል<TAB>V<TAB>ygobe�cewal
+   L 58737: የማያገ\x97ቸውን<TAB>VREL<TAB>yemayage�cewn
+   L120117: ተገለ\x91ጸ<TAB>V<TAB>tegele�Se
+   L154572: የሚያገ\x97ቸውን<TAB>VREL<TAB>yemiyage�cewn
+   L171460: የሚያገ\x97ቸውን<TAB>VREL<TAB>yemiyage�cewn
+
+==========================================================================================
+7. Empty word tokens
+The word and transliteration are empty; only the tag is present.
+------------------------------------------------------------------------------------------
+   L 20092: እንደሚኖረው<TAB>VP<TAB>Indeminorew
+>> L 20093: <TAB>V<TAB>
+   L 20094: አስረድተው<TAB>V<TAB>asredtew
+
+   L 23200: የእርሻ<TAB>NP<TAB>yeIrxa
+>> L 23201: <TAB>PUNC<TAB>
+   L 23202: ሀብረትስራ<TAB>N<TAB>hebretsra
+
+   L 28924: ድሪር<TAB>N<TAB>drir
+>> L 28925: <TAB>PUNC<TAB>
+   L 28926: የማእድን<TAB>NP<TAB>yemaIdn
+
+==========================================================================================
+8. Punctuation-only tokens that carry a word tag
+The token text is punctuation, the tag is not PUNC.
+------------------------------------------------------------------------------------------
+   L  6589: አቅርበዋል<TAB>N<TAB>aqrbewal
+>> L  6590: ።<TAB>V<TAB>::
+   L  6591: <doc id="mes10a4.htm">
+
+   L  6648: ትግራይ<TAB>PUNC<TAB>tgray
+>> L  6649: ፣<TAB>N<TAB>,
+   L  6650: ሶማሌ<TAB>N<TAB>somalE
+
+   L  8354: ተቁመዋል<TAB>V<TAB>tequmewal
+>> L  8355: ።<TAB>V<TAB>::
+   L  8356: ከዚህ<TAB>PRONP<TAB>kezih
+
+   L 10940: ተችሏል<TAB>V<TAB>teclWal
+>> L 10941: ።<TAB>::
+   L 10942: <doc id="mes17a3.htm">
+
+==========================================================================================
+9. Tokens tagged PUNC that contain text
+Single words first, then tokens that contain spaces.
+------------------------------------------------------------------------------------------
+   L  6647: ደቡብ፣<TAB>N<TAB>debub,
+>> L  6648: ትግራይ<TAB>PUNC<TAB>tgray
+   L  6649: ፣<TAB>N<TAB>,
+
+   L  6736: አቅርቦት<TAB>N<TAB>aqrbot
+>> L  6737: ላይ<TAB>PUNC<TAB>lay
+   L  6738: የተሰጠው<TAB>VREL<TAB>yeteseTew
+
+   L  6884: የሀገር<TAB>NP<TAB>yeheger
+>> L  6885: ውስጥ<TAB>PUNC<TAB>wsT
+   L  6886: ጉዳይ<TAB>N<TAB>guday
+
+   L  8324: እትዮጵያውያኑ<TAB>N<TAB>ItyoPyawyanu
+>> L  8325: "ቦዲጋርድና" "<TAB>PUNC<TAB>"bodigardna" "
+   L  8326: ሮቢን<TAB>N<TAB>robin
+
+   L 70457: እንደገና<TAB>ADV<TAB>Indegena
+>> L 70458: ተዋቀረ ።<TAB>PUNC<TAB>tewaqere ::
+   L 70459: </title>
+
+   L119833: <title>
+>> L119834: " "<TAB>PUNC<TAB>" "
+   L119835: እትዮ ፎረም<TAB>N<TAB>Ityo forem
+
+==========================================================================================
+10. Punctuation marks glued to a word
+The word carries its own tag; the mark is part of the same token.
+------------------------------------------------------------------------------------------
+   L  3585: የደቡብ<TAB>NP<TAB>yedebub
+>> L  3586: ወሎ፣<TAB>N<TAB>welo,
+   L  3587: ኦሮሚያ<TAB>N<TAB>oromiya
+
+   L  6646: ፣<TAB>PUNC<TAB>,
+>> L  6647: ደቡብ፣<TAB>N<TAB>debub,
+   L  6648: ትግራይ<TAB>PUNC<TAB>tgray
+
+   L  7219: ያላቸው<TAB>VREL<TAB>yalacew
+>> L  7220: ሚና"<TAB>N<TAB>mina"
+   L  7221: በሚል<TAB>VP<TAB>bemil
+
+   L  7401: ሩጫ<TAB>N<TAB>ruCa
+>> L  7402: በኢትዮጵያ"<TAB>NP<TAB>beityoPya"
+   L  7403: የተባለው<TAB>VREL<TAB>yetebalew
+
+==========================================================================================
+11. Multi-word tokens
+One line holds several words separated by spaces and a single tag.
+------------------------------------------------------------------------------------------
+   L    83: የአንድ<TAB>NP<TAB>yeand
+>> L    84: ስህፈት ቤት<TAB>N<TAB>shfet bEt
+   L    85: ግንባታን<TAB>N<TAB>gnbatan
+
+   L    87: 3.8<TAB>NUMCR<TAB>3.8
+>> L    88: ኪሎ ሜትር<TAB>N<TAB>kilo mEtr
+   L    89: የጎርፍ<TAB>VREL<TAB>yegorf
+
+   L    93: 4.6<TAB>NUMCR<TAB>4.6
+>> L    94: ኪሎ ሜትር<TAB>N<TAB>kilo mEtr
+   L    95: የቦይ<TAB>NP<TAB>yeboy
+
+   L   109: የ1.8<TAB>NUMP<TAB>ye1.8
+>> L   110: ኪሎ ሜትር<TAB>N<TAB>kilo mEtr
+   L   111: የአስፋልት<TAB>NP<TAB>yeasfalt
+
+==========================================================================================
+12. The '!' token
+Every occurrence, with its neighbours.
+------------------------------------------------------------------------------------------
+   L  6463: ምን<TAB>PRON<TAB>mn
+   L  6464: ታመጣላችሁ<TAB>V<TAB>tameTalachu
+>> L  6465: !<TAB>PUNC<TAB>!
+   L  6466: እንደፈለጋችሁ<TAB>VP<TAB>Indefelegachu
+   L  6467: አውሪ<TAB>V<TAB>awri
+
+   L 57261: ታቢያዎች<TAB>N<TAB>tabiyawoc
+   L 57262: ከ15<TAB>NUMP<TAB>ke15
+>> L 57263: !<TAB>PUNC<TAB>!
+   L 57264: የሚበልጡ<TAB>VP<TAB>yemibelTu
+   L 57265: መራጮች<TAB>N<TAB>meraCoc
+
+   L 59392: በግል<TAB>NP<TAB>begl
+   L 59393: ይወስናሉ<TAB>V<TAB>ywesnalu
+>> L 59394: !<TAB>PUNC<TAB>!
+   L 59395: ፣<TAB>PUNC<TAB>,
+   L 59396: የግል<TAB>NP<TAB>yegl
+
+   L 59397: ጥቅማቸውን<TAB>N<TAB>Tqmacewn
+   L 59398: ያስቀድማሉ<TAB>V<TAB>yasqedmalu
+>> L 59399: !<TAB>PUNC<TAB>!
+   L 59400: ና<TAB>CONJ<TAB>na
+   L 59401: የመምህራኑን<TAB>NP<TAB>yememhranun
+
+   L121435: አሳልፈው<TAB>V<TAB>asalfew
+   L121436: ሰጥተዋል<TAB>V<TAB>seTtewal
+>> L121437: !<TAB>PUNC<TAB>!
+   L121438: ፣<TAB>PUNC<TAB>,
+   L121439: ግድያ<TAB>N<TAB>gdya
+
+   L121439: ግድያ<TAB>N<TAB>gdya
+   L121440: ፈእመዋል<TAB>V<TAB>feImewal
+>> L121441: !<TAB>PUNC<TAB>!
+   L121442: እና<TAB>CONJ<TAB>Ina
+   L121443: ሽብር<TAB>N<TAB>xbr
+
+   L121443: ሽብር<TAB>N<TAB>xbr
+   L121444: ነዝተዋል<TAB>V<TAB>neztewal
+>> L121445: !<TAB>PUNC<TAB>!
+   L121446: "<TAB>PUNC<TAB>"
+   L121447: ተብለው<TAB>V<TAB>teblew

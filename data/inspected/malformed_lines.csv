@@ -1,0 +1,203 @@
+line_number,article_id,part,category,word,tag,transliteration,decision,proposed_handling
+3586,mes06a2.htm,body,glued_mark,ወሎ፣,N,"welo,",D5,split the mark into a separate PUNC token
+6590,mes10a3.htm,body,punct_only_wrong_tag,።,V,::,D4,retag as PUNC
+6647,mes10a4.htm,body,glued_mark,ደቡብ፣,N,"debub,",D5,split the mark into a separate PUNC token
+6648,mes10a4.htm,body,punc_tag_with_text,ትግራይ,PUNC,tgray,D6,remove the sentence that contains it
+6649,mes10a4.htm,body,punct_only_wrong_tag,፣,N,",",D4,retag as PUNC
+6737,mes10a4.htm,body,punc_tag_with_text,ላይ,PUNC,lay,D6,remove the sentence that contains it
+6885,mes11a1.htm,body,punc_tag_with_text,ውስጥ,PUNC,wsT,D6,remove the sentence that contains it
+7220,mes11a3.htm,body,glued_mark,"ሚና""",N,"mina""",D5,split the mark into a separate PUNC token
+7402,mes11a4.htm,body,glued_mark,"በኢትዮጵያ""",NP,"beityoPya""",D5,split the mark into a separate PUNC token
+7901,mes12a3.htm,body,punc_tag_with_text,እስከ,PUNC,Iske,D6,remove the sentence that contains it
+8325,mes13a1.htm,body,punc_tag_with_text,"""ቦዲጋርድና"" """,PUNC,"""bodigardna"" """,D6,remove the sentence that contains it
+8355,mes13a1.htm,body,punct_only_wrong_tag,።,V,::,D4,retag as PUNC
+8628,mes13a2.htm,body,glued_mark,"""ጉሳኦ""",VREL,"""gusao""",D5,split the mark into a separate PUNC token
+10928,mes17a2.htm,body,glued_mark,ደኖች፣,N,"denoc,",D5,split the mark into a separate PUNC token
+10932,mes17a2.htm,body,glued_mark,ድንጋዮች፣,N,"dngayoc,",D5,split the mark into a separate PUNC token
+10941,mes17a2.htm,body,punct_only_wrong_tag,።,::,,D4,retag as PUNC
+10941,mes17a2.htm,body,two_column_stop,።,::,,D4,retag as PUNC
+10970,mes17a3.htm,body,glued_mark,አመለከቱ፤,V,ameleketu;,D5,split the mark into a separate PUNC token
+11022,mes17a3.htm,body,glued_mark,በሮች፣,N,"beroc,",D5,split the mark into a separate PUNC token
+11164,mes17a3.htm,body,glued_mark,ሃላፊዎች፣,N,"halafiwoc,",D5,split the mark into a separate PUNC token
+11165,mes17a3.htm,body,glued_mark,ባለሆቴሎች፣,N,"balehotEloc,",D5,split the mark into a separate PUNC token
+11166,mes17a3.htm,body,glued_mark,አስጎብኚዎች፣,N,"asgobNiwoc,",D5,split the mark into a separate PUNC token
+11168,mes17a3.htm,body,glued_mark,ወኪሎች፣,N,"wekiloc,",D5,split the mark into a separate PUNC token
+11270,mes17a4.htm,body,glued_mark,በመጠገናቸው፣,NP,"bemeTegenacew,",D5,split the mark into a separate PUNC token
+13407,mes20a2.htm,body,glued_mark,ጠቁመው፤,V,Tequmew;,D5,split the mark into a separate PUNC token
+15026,mes22a3.htm,title,glued_mark,"ከቷል""",V,"ketWal""",D5,split the mark into a separate PUNC token
+15443,mes22a5.htm,body,glued_mark,"""አፍሪካን",N,"""afrikan",D5,split the mark into a separate PUNC token
+15444,mes22a5.htm,body,glued_mark,"ትራይፓኖሶሚያስስ""",N,"traypanosomiyass""",D5,split the mark into a separate PUNC token
+15447,mes22a5.htm,body,glued_mark,"""ጸጸ""",N,"""SeSe""",D5,split the mark into a separate PUNC token
+15766,mes23a1.htm,body,punc_tag_with_text,3-,PUNC,3-,D6,remove the sentence that contains it
+16730,mes24a1.htm,body,control_character,\x93,PUNC,�,D2,replace U+0093 with a quotation mark
+16730,mes24a1.htm,body,punc_tag_with_text,\x93,PUNC,�,D2,replace U+0093 with a quotation mark
+16744,mes24a1.htm,body,control_character,\x93,PUNC,�,D2,replace U+0093 with a quotation mark
+16744,mes24a1.htm,body,punc_tag_with_text,\x93,PUNC,�,D2,replace U+0093 with a quotation mark
+20093,mes28a7.htm,body,empty_token,,V,,D6,remove the sentence that contains it
+20809,mes29a4.htm,body,glued_mark,መራ።,V,mera::,D5,split the mark into a separate PUNC token
+22451,mes30a5.htm,body,punc_tag_with_text,እንዴ,PUNC,IndE,D6,remove the sentence that contains it
+23201,tik01a3.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+28903,tik06a1.htm,body,punct_only_wrong_tag,-,NP,-,D4,retag as PUNC
+28925,tik06a1.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+29113,tik06a1.htm,body,punc_tag_with_text,ሶዳኖ-,PUNC,sodano-,D6,remove the sentence that contains it
+29650,tik06a4.htm,body,control_character,ከጎበ\x97ቸው,VP,kegobe�cew,D2,delete the control character
+30565,tik07a3.htm,body,control_character,ይጎበ\x97ቸዋል,V,ygobe�cewal,D2,delete the control character
+30944,tik08a1.htm,body,punc_tag_with_text,ም,PUNC,m,D6,remove the sentence that contains it
+34243,tik10a2.htm,body,two_column_junk,1 298,1 298,,D3,drop line
+42221,tik17a2.htm,body,punc_tag_with_text,10,PUNC,10,D6,remove the sentence that contains it
+42943,tik17a5.htm,body,two_column_junk,1,1,,D3,drop line
+47016,tik22a2.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+47993,tik22a8.htm,body,two_column_junk,1,1,,D3,drop line
+48190,tik23a10.htm,body,glued_mark,"""በተጠሪ",NP,"""beteTeri",D5,split the mark into a separate PUNC token
+48196,tik23a10.htm,body,glued_mark,"ስለተወገድን""",VP,"sletewegedn""",D5,split the mark into a separate PUNC token
+48292,tik23a10.htm,body,glued_mark,"""ከፓርቲ",N,"""keparti",D5,split the mark into a separate PUNC token
+48309,tik23a10.htm,body,glued_mark,"ይችላል""",V,"yclal""",D5,split the mark into a separate PUNC token
+48316,tik23a10.htm,body,glued_mark,"""ጉዳዩን",N,"""gudayun",D5,split the mark into a separate PUNC token
+48323,tik23a10.htm,body,glued_mark,"የለውሚ""",V,"yelewmi""",D5,split the mark into a separate PUNC token
+49016,tik23a5.htm,body,glued_mark,"""የሲዳማ",NP,"""yesidama",D5,split the mark into a separate PUNC token
+49019,tik23a5.htm,body,glued_mark,"ድርጅት""",N,"drjt""",D5,split the mark into a separate PUNC token
+49057,tik23a5.htm,body,glued_mark,"""የሲዳማ",NP,"""yesidama",D5,split the mark into a separate PUNC token
+49060,tik23a5.htm,body,glued_mark,"ድርጅት""",N,"drjt""",D5,split the mark into a separate PUNC token
+49514,tik23a6.htm,body,punct_only_wrong_tag,፣,N,",",D4,retag as PUNC
+49636,tik23a7.htm,body,glued_mark,"""በተቀነባበረ",VP,"""beteqenebabere",D5,split the mark into a separate PUNC token
+49640,tik23a7.htm,body,glued_mark,"ፕሮጀክት""",N,"projekt""",D5,split the mark into a separate PUNC token
+49723,tik23a7.htm,body,glued_mark,"""የሀብረተሰቡ",NP,"""yehebretesebu",D5,split the mark into a separate PUNC token
+49724,tik23a7.htm,body,glued_mark,"ተሳትፎ""",V,"tesatfo""",D5,split the mark into a separate PUNC token
+50073,tik24a1.htm,body,punct_only_wrong_tag,።,CONJ,::,D4,retag as PUNC
+50251,tik24a2.htm,body,glued_mark,"""የትግራይ",NP,"""yetgray",D5,split the mark into a separate PUNC token
+50256,tik24a2.htm,body,glued_mark,"ትሪት""",N,"trit""",D5,split the mark into a separate PUNC token
+50947,tik24a5.htm,body,glued_mark,"""ሴት",N,"""sEt",D5,split the mark into a separate PUNC token
+51537,tik26a1.htm,body,glued_mark,"""ሜካናይዜሽን""",N,"""mEkanayzExn""",D5,split the mark into a separate PUNC token
+52073,tik26a5.htm,body,glued_mark,"ይከበርልን""",V,"ykeberln""",D5,split the mark into a separate PUNC token
+52799,tik27a2.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+54963,tik28a5.htm,body,punc_tag_with_text,ሲአን/,PUNC,sian/,D6,remove the sentence that contains it
+56513,tik29a2.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+56522,tik29a2.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+58318,hed01a2.htm,body,two_column_junk,1,1,,D3,drop line
+58588,hed01a4.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+58594,hed01a4.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+58617,hed01a4.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+58621,hed01a4.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+58630,hed01a4.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+58737,hed01a4.htm,body,control_character,የማያገ\x97ቸውን,VREL,yemayage�cewn,D2,delete the control character
+58799,hed01a4.htm,body,punct_only_wrong_tag,፣,NPC,",",D4,retag as PUNC
+60314,hed04a3.htm,body,punct_only_wrong_tag,፤,PREP,;,D4,retag as PUNC
+60628,hed04a4.htm,body,punct_only_wrong_tag,፤,PREP,;,D4,retag as PUNC
+66027,hed07a9.htm,body,punc_tag_with_text,ላቦራቶርይ,PUNC,laboratory,D6,remove the sentence that contains it
+68952,hed10a4.htm,body,punc_tag_with_text,የባህርዳር,PUNC,yebahrdar,D6,remove the sentence that contains it
+69922,hed11a1.htm,title,punct_only_wrong_tag,"""",AUX,"""",D4,retag as PUNC
+70458,hed11a3.htm,title,punc_tag_with_text,ተዋቀረ ።,PUNC,tewaqere ::,D6,remove the sentence that contains it
+74923,hed14a7.htm,body,two_column_junk,1,1,,D3,drop line
+79185,hed22a4.htm,body,glued_mark,ትንባሆ፣,N,"tnbaho,",D5,split the mark into a separate PUNC token
+80017,hed22a7.htm,body,glued_mark,"""እኔ",PRON,"""InE",D5,split the mark into a separate PUNC token
+81013,hed24a4.htm,body,glued_mark,ዴዶ፣,NP,"dEdo,",D5,split the mark into a separate PUNC token
+82452,hed26a2.htm,body,glued_mark,አስታውቀዋል።,V,astawqewal::,D5,split the mark into a separate PUNC token
+82453,hed26a2.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+82532,hed26a2.htm,body,glued_mark,"ይብቃ""",V,"ybqa""",D5,split the mark into a separate PUNC token
+83406,hed26a6.htm,body,empty_token,,V,,D6,remove the sentence that contains it
+83961,hed27a1.htm,body,glued_mark,"ሚና""",N,"mina""",D5,split the mark into a separate PUNC token
+84045,hed27a1.htm,body,glued_mark,ጠቁመው፤,V,Tequmew;,D5,split the mark into a separate PUNC token
+84292,hed27a10.htm,body,glued_mark,"ገርሞኛል""",V,"germoNal""",D5,split the mark into a separate PUNC token
+84562,hed27a3.htm,body,punc_tag_with_text,ተፈጸመ።,PUNC,tefeSeme::,D6,remove the sentence that contains it
+84849,hed27a4.htm,body,glued_mark,አብራርተዋል።,N,abrartewal::,D5,split the mark into a separate PUNC token
+84910,hed27a4.htm,body,punc_tag_with_text,ዲላ፣,PUNC,"dila,",D6,remove the sentence that contains it
+85533,hed27a7.htm,body,glued_mark,"""የአዋሽ",NP,"""yeawax",D5,split the mark into a separate PUNC token
+85534,hed27a7.htm,body,glued_mark,"ዝንብ""",N,"znb""",D5,split the mark into a separate PUNC token
+85681,hed27a7.htm,body,two_column_junk,1,1,,D3,drop line
+87165,hed28a4.htm,body,glued_mark,"""ፍላሪያ""",N,"""flariya""",D5,split the mark into a separate PUNC token
+87233,hed28a5.htm,body,glued_mark,"""ራዶ""",N,"""rado""",D5,split the mark into a separate PUNC token
+87951,hed28a9.htm,body,glued_mark,"ቀጥሏል""",V,"qeTlWal""",D5,split the mark into a separate PUNC token
+87953,hed28a9.htm,body,punc_tag_with_text,አረጋግጠዋል።,PUNC,aregagTewal::,D6,remove the sentence that contains it
+88046,hed28a9.htm,body,punc_tag_with_text,ከተልእኮው፣,PUNC,"ketelIkow,",D6,remove the sentence that contains it
+88153,hed29a1.htm,body,punc_tag_with_text,ኬላዎች፣,PUNC,"kElawoc,",D6,remove the sentence that contains it
+88275,hed29a2.htm,body,glued_mark,"""መንግስት",N,"""mengst",D5,split the mark into a separate PUNC token
+88279,hed29a2.htm,body,glued_mark,"ቅነሳ""",N,"qnesa""",D5,split the mark into a separate PUNC token
+88676,hed29a3.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+98170,tah08a3.htm,body,punc_tag_with_text,የመሰባሰብና,PUNC,yemesebasebna,D6,remove the sentence that contains it
+102721,tah12a4.htm,body,glued_mark,"""አል-ሀያት""",N,"""al-heyat""",D5,split the mark into a separate PUNC token
+102984,tah12a4.htm,body,glued_mark,"ዩኒቲ""",N,"yuniti""",D5,split the mark into a separate PUNC token
+103170,tah13a1.htm,body,punc_tag_with_text,ላይ,PUNC,lay,D6,remove the sentence that contains it
+106564,tah16a2.htm,body,two_column_junk,1,1,,D3,drop line
+109035,tah18a2.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+114653,tah23a7.htm,body,punc_tag_with_text,"እርዳታ""",PUNC,"Irdata""",D6,remove the sentence that contains it
+114921,tah23a8.htm,body,two_column_junk,1,1,,D3,drop line
+117721,tah25a3.htm,body,punct_only_wrong_tag,፣,NPC,",",D4,retag as PUNC
+117864,tah25a4.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+118230,tah25a6.htm,body,punc_tag_with_text,ሪብስ,PUNC,ribs,D6,remove the sentence that contains it
+118946,tah26a1.htm,body,glued_mark,በላይ፤,NP,belay;,D5,split the mark into a separate PUNC token
+118947,tah26a1.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+119834,tah26a8.htm,title,punc_tag_with_text,""" """,PUNC,""" """,D6,remove the sentence that contains it
+120117,tah26a9.htm,body,control_character,ተገለ\x91ጸ,V,tegele�Se,D2,delete the control character
+121081,tah27a6.htm,body,two_column_junk,75,75,,D3,drop line
+122410,tah28a4.htm,body,punct_only_wrong_tag,፣,NP,",",D4,retag as PUNC
+126525,tir07a02.htm,body,two_column_junk,1,1,,D3,drop line
+128232,tir08a02.htm,body,punc_tag_with_text,ወደ,PUNC,wede,D6,remove the sentence that contains it
+130074,tir09a04.htm,body,empty_token,,VN,,D6,remove the sentence that contains it
+132362,tir14a02.htm,body,punc_tag_with_text,"አኪያኝ""",PUNC,"ekiyaN""",D6,remove the sentence that contains it
+133472,tir15a02.htm,body,two_column_junk,1,1,,D3,drop line
+134612,tir16a02.htm,title,punc_tag_with_text,እድገትን,PUNC,Idgetn,D6,remove the sentence that contains it
+135661,tir17a04.htm,body,punc_tag_with_text,አፍ 35፣,PUNC,"ef 35,",D6,remove the sentence that contains it
+137095,tir19a03.htm,body,punc_tag_with_text,"ከ""",PUNC,"ke""",D6,remove the sentence that contains it
+138103,tir20a03.htm,body,punc_tag_with_text,541፣,PUNC,"541,",D6,remove the sentence that contains it
+139191,tir21a02.htm,body,two_column_junk,1,1,,D3,drop line
+144682,tir27a02.htm,body,punct_only_wrong_tag,፤,VREL,;,D4,retag as PUNC
+145885,tir28a02.htm,title,punc_tag_with_text,በቤንሻንጉል ጉሙዝ የተቋረጡ የመንገድ ስራዎች በ110 ሚሊየን ብር ወጪ ግንባታቸው ቀጠለ ።,PUNC,bebEnxangul gumuz yeteqWareTu yemenged srawoc be110 miliyen br weCi gnbatacew qeTele ::,D6,remove the sentence that contains it
+145938,tir28a02.htm,body,punct_only_wrong_tag,-,N,-,D4,retag as PUNC
+146197,tir28a05.htm,title,punc_tag_with_text,ኢዴፖ በድንበር ግጭት አፈታት ላይ ተቃውሞውን እንደሚያሰማ ጠቆመ ።,PUNC,idEpo bednber gCt afetat lay teqawmown Indemiyasema Teqome ::,D6,remove the sentence that contains it
+148983,tir30a07.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+150187,yeka04a02.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+153740,yeka08a07.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+153870,yeka08a08.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+153919,yeka08a08.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+153972,yeka08a08.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+154010,yeka08a08.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+154572,yeka09a03.htm,body,control_character,የሚያገ\x97ቸውን,VREL,yemiyage�cewn,D2,delete the control character
+155843,yeka11a04.htm,title,punc_tag_with_text,ል ።,PUNC,l ::,D6,remove the sentence that contains it
+157406,yeka13a01.htm,body,two_column_junk,1,1,,D3,drop line
+160383,yeka15a04.htm,body,punc_tag_with_text,የኢድ አላድሃ ኝጵ/,PUNC,yeid aladha NP/,D6,remove the sentence that contains it
+162697,yeka18a02.htm,body,glued_mark,እንደሚገኙ!,VP,IndemigeNu!,D5,split the mark into a separate PUNC token
+166569,yeka21a03.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+166576,yeka21a03.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+166584,yeka21a03.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+171460,meg02a03.htm,body,control_character,የሚያገ\x97ቸውን,VREL,yemiyage�cewn,D2,delete the control character
+172420,meg02a07.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+173208,meg03a03.htm,body,glued_mark,"""የኔ",PRON,"""yenE",D5,split the mark into a separate PUNC token
+173209,meg03a03.htm,body,glued_mark,"ነዊ""",AUX,"newi""",D5,split the mark into a separate PUNC token
+174123,meg04a04.htm,body,two_column_junk,1,1,,D3,drop line
+174737,meg05a01.htm,title,punc_tag_with_text,ነው አኡᎥ ።,PUNC,new aUX ::,D6,remove the sentence that contains it
+175522,meg05a06.htm,title,punc_tag_with_text,አንድ የአሜሪካን ዶላር በብር 8.5621 ተሸጠ ።,PUNC,and yeamErikan dolar bebr 8.5621 texeTe ::,D6,remove the sentence that contains it
+175762,meg06a03.htm,title,glued_mark,"""የተሀድሶ",NP,"""yetehedso",D5,split the mark into a separate PUNC token
+175763,meg06a03.htm,title,glued_mark,"ሳምንት""",N,"samnt""",D5,split the mark into a separate PUNC token
+175778,meg06a03.htm,body,glued_mark,"""የተሀድሶ",NP,"""yetehedso",D5,split the mark into a separate PUNC token
+175779,meg06a03.htm,body,glued_mark,"ሳምንት""",N,"samnt""",D5,split the mark into a separate PUNC token
+176483,meg06a07.htm,body,glued_mark,"""የብዙ",ADJP,"""yebzu",D5,split the mark into a separate PUNC token
+176484,meg06a07.htm,body,glued_mark,"ጊዜ""",N,"gizE""",D5,split the mark into a separate PUNC token
+177851,meg08a02.htm,title,punc_tag_with_text,ስነ - ስራቱን,PUNC,sne - sratun,D6,remove the sentence that contains it
+177980,meg08a03.htm,title,punc_tag_with_text,ተገኙ ቭ ።,PUNC,tegeNu v ::,D6,remove the sentence that contains it
+178128,meg08a04.htm,title,punc_tag_with_text,ተጠናቀቀቭ ።,PUNC,teTenaqeqeV ::,D6,remove the sentence that contains it
+179075,meg09a04.htm,title,punc_tag_with_text,አሜሪካዊው ጀኔራል በሶማሊያ የአልቃይዳ መኖር እጅግ እንዳሳሰባቸው ገለጹ ።,PUNC,amErikawiw jenEral besomaliya yealqayda menor Ijg Indasasebacew geleSu ::,D6,remove the sentence that contains it
+181419,meg12a02.htm,body,punc_tag_with_text,ስልጠና,PUNC,slTena,D6,remove the sentence that contains it
+184918,meg15a03.htm,title,punc_tag_with_text,በትግራይ 240 ኪሎ ሜትር መንገድ ለአገልግሎት በቃ ።,PUNC,betgray 240 kilo mEtr menged leagelglot beqa ::,D6,remove the sentence that contains it
+186356,meg16a06.htm,title,punc_tag_with_text,አንድ የአሜሪካን ዶላር በብር 8.5625 ተሸጠ ።,PUNC,and yeamErikan dolar bebr 8.5625 texeTe ::,D6,remove the sentence that contains it
+186743,meg17a04.htm,title,punc_tag_with_text,የሚቲዎሮሎጂ ትምህርት በዲግሪ ደረጃ ሊሰጥ ነው ።,PUNC,yemitiworoloji tmhrt bedigri dereja liseT new ::,D6,remove the sentence that contains it
+186831,meg17a04.htm,body,punc_tag_with_text,"በ""",PUNC,"be""",D6,remove the sentence that contains it
+188023,meg18a07.htm,title,punc_tag_with_text,በሀድያ የከፍተኛ ደረጃ ህብረት ስራ ማሀበር /ዩኒየን/ ሊቋቋም ነው ።,PUNC,behedya yekefteNa dereja hbret sra maheber /yuniyen/ liqWaqWam new ::,D6,remove the sentence that contains it
+192283,meg21a06.htm,body,two_column_junk,1,1,,D3,drop line
+194162,meg23a01.htm,title,punc_tag_with_text,ነው ።,PUNC,new ::,D6,remove the sentence that contains it
+194345,meg23a02.htm,body,punc_tag_with_text,ፍየሎች ን፣,PUNC,"fyeloc n,",D6,remove the sentence that contains it
+195379,meg23a07.htm,body,punc_tag_with_text,ተቁሞ ቭ፤,PUNC,tequmo v;,D6,remove the sentence that contains it
+196110,meg25a04.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
+197873,meg27a02.htm,body,punc_tag_with_text,ህንጻዎች ን፣,PUNC,"hnSawoc n,",D6,remove the sentence that contains it
+199709,meg30a02.htm,body,punct_only_wrong_tag,።,NUMC,::,D4,retag as PUNC
+202893,mia02a1.htm,body,punc_tag_with_text,ነውኣኡᎥ,PUNC,newAUX,D6,remove the sentence that contains it
+203031,mia02a2.htm,body,punc_tag_with_text,መወሰዳቸውን,PUNC,mewesedacewn,D6,remove the sentence that contains it
+203133,mia02a2.htm,body,punc_tag_with_text,ስነ-,PUNC,sne-,D6,remove the sentence that contains it
+203204,mia02a2.htm,body,punc_tag_with_text,ለህገ-,PUNC,lehge-,D6,remove the sentence that contains it
+203378,mia02a2.htm,body,punct_only_wrong_tag,፣,NP,",",D4,retag as PUNC
+203716,mia02a5.htm,body,punc_tag_with_text,ስነ-,PUNC,sne-,D6,remove the sentence that contains it
+203732,mia02a5.htm,body,punc_tag_with_text,ስነ-,PUNC,sne-,D6,remove the sentence that contains it
+203784,mia02a5.htm,body,punc_tag_with_text,ስነ-,PUNC,sne-,D6,remove the sentence that contains it
+203873,mia02a6.htm,body,punct_only_wrong_tag,፣,N,",",D4,retag as PUNC
+204018,mia02a7.htm,body,punct_only_wrong_tag,።,V,::,D4,retag as PUNC
+204702,mia03a1.htm,body,punc_tag_with_text,እትዮ-,PUNC,Ityo-,D6,remove the sentence that contains it
+204801,mia03a1.htm,body,punc_tag_with_text,ከኢትዩ-,PUNC,keityu-,D6,remove the sentence that contains it
