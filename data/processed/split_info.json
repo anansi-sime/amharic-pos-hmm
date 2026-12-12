@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "method": "sort the article ids, shuffle once with random.Random(seed), take the first 80% as train, the next 10% as validation, the rest as test",
+  "articles": {
+    "train": 851,
+    "validation": 106,
+    "test": 107
+  },
+  "sentences": {
+    "train": 6392,
+    "validation": 780,
+    "test": 814
+  }
+}

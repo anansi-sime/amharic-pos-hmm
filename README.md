@@ -7,7 +7,7 @@ trained on the annotated WIC corpus, decoded with a Viterbi algorithm written fr
 and applied to the unannotated GPAC corpus.
 
 ## Status
-Task 0 (setup) in progress.
+Task 0 (setup) and Task 1 (preprocessing and split) are complete. Task 2 is next.
 
 ## Requirements
 Python 3.12 recommended (the version the project was built and tested with).
@@ -55,7 +55,9 @@ Windows notes:
 - docs/      notes, worked example, report
 
 ## How to run
-To be written as the tasks are completed (one command will rebuild everything).
+    python src/preprocess.py      # clean the raw corpus -> data/processed/all_sentences.json
+    python src/split_data.py      # article-level split -> train, validation and test files
+    python -m unittest discover -s tests -v
 
 ## Team
 To be filled in.

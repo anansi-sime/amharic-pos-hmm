@@ -1,0 +1,10 @@
+Measure,Overall,train,validation,test
+Articles,1064,851,106,107
+Sentences,7986,6392,780,814
+Tokens,204045,163359,20197,20489
+Word types,32280,28222,6935,7255
+Tags,31,31,28,30
+Share of tokens (%),100.0,80.1,9.9,10.0
+Mean sentence length,25.6,25.6,25.9,25.2
+Tokens unseen in train (%),-,-,11.1,12.1
+Tags absent from the subset,-,none,INT NUMC PREPC,INT
