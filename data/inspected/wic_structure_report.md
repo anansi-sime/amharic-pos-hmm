@@ -125,7 +125,7 @@ The complete list, with line numbers, is `malformed_lines.csv`. A token can appe
 | Two-column line, `።` with transliteration in the tag column | 1 | 10941 | D4 |
 | Empty word token | 31 | 20093, 23201, 28925, 47016, 52799, ... | D6 |
 | Punctuation-only token with a word tag | 19 | 6590, 6649, 8355, 10941, 28903, ... | D4 |
-| Token tagged PUNC that contains text | 61 (22 with spaces, 39 single words) | 6648, 6737, 6885, 7901, 8325, ... | D2, D6 |
+| Token tagged PUNC that contains text | 60 (21 with spaces, 39 single words) | 6648, 6737, 6885, 7901, 8325, ... | D2, D6 |
 | Mark glued to a word (word tag) | 67 | 3586, 6647, 7220, 7402, 8628, ... | D5 |
 | Control character in the word column | 8 lines | 16730, 16744, 29650, 30565, 58737, ... | D2 |
 | Multi-word token (not malformed; tokenisation policy) | 5,439 | 84, 88, 94, 110, 114, ... | D7 |

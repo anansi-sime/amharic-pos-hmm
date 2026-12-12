@@ -236,7 +236,7 @@ def collect_facts(path):
     facts["empty"] = [(n, f) for n, f in tokens if f[0] == ""]
     facts["multiword"] = [(n, f) for n, f in tokens if " " in f[0]]
     facts["punc_text"] = [(n, f) for n, f in tokens if len(f) >= 2 and f[1] == "PUNC"
-                          and f[0] != "" and not is_punct_only(f[0])]
+                      and f[0] != "" and not is_punct_only(f[0].replace(" ", ""))]
     facts["punct_not_punc"] = [(n, f) for n, f in tokens if len(f) >= 2 and f[1] != "PUNC"
                                and is_punct_only(f[0])]
     facts["attached"] = [(n, f) for n, f in tokens if len(f) >= 2 and f[1] != "PUNC" and " " not in f[0]
@@ -292,7 +292,7 @@ def build_anomaly_rows(located):
             add("empty_token", "D6", "remove the sentence that contains it")
         if len(f) >= 2 and tag != "PUNC" and is_punct_only(word):
             add("punct_only_wrong_tag", "D4", "retag as PUNC")
-        if len(f) >= 2 and tag == "PUNC" and word != "" and not is_punct_only(word):
+        if len(f) >= 2 and tag == "PUNC" and word != "" and not is_punct_only(word.replace(" ", "")):
             if word == "\x93":
                 add("punc_tag_with_text", "D2", "replace U+0093 with a quotation mark")
             else:

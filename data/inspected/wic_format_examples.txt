@@ -166,9 +166,9 @@ Single words first, then tokens that contain spaces.
 >> L 70458: ተዋቀረ ።<TAB>PUNC<TAB>tewaqere ::
    L 70459: </title>
 
-   L119833: <title>
->> L119834: " "<TAB>PUNC<TAB>" "
-   L119835: እትዮ ፎረም<TAB>N<TAB>Ityo forem
+   L135660: ያገኛቸው<TAB>VREL<TAB>yageNacew
+>> L135661: አፍ 35፣<TAB>PUNC<TAB>ef 35,
+   L135662: 59<TAB>NUMCR<TAB>59
 
 ==========================================================================================
 10. Punctuation marks glued to a word

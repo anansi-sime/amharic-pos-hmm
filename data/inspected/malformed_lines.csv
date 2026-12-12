@@ -126,7 +126,6 @@ line_number,article_id,part,category,word,tag,transliteration,decision,proposed_
 118230,tah25a6.htm,body,punc_tag_with_text,ሪብስ,PUNC,ribs,D6,remove the sentence that contains it
 118946,tah26a1.htm,body,glued_mark,በላይ፤,NP,belay;,D5,split the mark into a separate PUNC token
 118947,tah26a1.htm,body,empty_token,,PUNC,,D6,remove the sentence that contains it
-119834,tah26a8.htm,title,punc_tag_with_text,""" """,PUNC,""" """,D6,remove the sentence that contains it
 120117,tah26a9.htm,body,control_character,ተገለ\x91ጸ,V,tegele�Se,D2,delete the control character
 121081,tah27a6.htm,body,two_column_junk,75,75,,D3,drop line
 122410,tah28a4.htm,body,punct_only_wrong_tag,፣,NP,",",D4,retag as PUNC
