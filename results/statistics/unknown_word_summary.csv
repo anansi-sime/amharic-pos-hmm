@@ -1,0 +1,3 @@
+k,vocabulary_size,training_word_types,training_types_mapped_to_unk,training_tokens,training_tokens_mapped_to_unk,training_unk_percent,validation_tokens,validation_tokens_mapped_to_unk,validation_unk_percent
+1,12213,28222,16009,163359,16009,9.80,20197,3215,15.92
+2,7996,28222,20226,163359,24443,14.96,20197,3919,19.40
