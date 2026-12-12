@@ -28,7 +28,7 @@ and each decision that changes the corpus is logged with its count.
 | D4 | Retag as PUNC every punctuation-only token that carries another tag, including the two-column line "።" / "::". | The token text alone determines the tag. | 19 tokens |
 | D5 | Split punctuation marks attached to the start or end of a word. The word keeps its tag; each mark becomes a separate PUNC token. | The tag belongs to the word; the mark is punctuation. Three of the splits expose a sentence-final "።". | 67 tokens split into 73 PUNC tokens |
 | D6 | Remove every sentence that contains an unusable token. A token is unusable when its word is empty or when it is tagged PUNC but contains text. | The correct tag of such a token cannot be determined from the token. Removing only the token would merge adjacent sentences (14 such tokens contain the sentence-final "።") or create a transition between tags that were not adjacent in the source. | 90 tokens (31 empty, 59 PUNC-tagged text); 83 sentences; 2,616 tokens (1.3%) |
-| D7 | Split multi-word tokens on whitespace and assign the original tag to every piece. | Training and inference use one whitespace tokenisation (assignment Task 4: same tokenisation rules as Task 1). The tagset is unchanged. | 5,358 tokens; +6,035 tokens |
+| D7 | Split multi-word tokens on whitespace and assign the original tag to every piece. Then apply D4 and D5 to the pieces: a piece that is punctuation only receives PUNC, and a mark attached to a piece is split off as a PUNC token. | Training and inference use one whitespace tokenisation (assignment Task 4: same tokenisation rules as Task 1). The tagset is unchanged. A word tag on a punctuation mark would contradict D4; 27 multi-word tokens contain quotation marks or commas. | 5,358 tokens; +6,035 tokens (before the piece-level D4 and D5 corrections) |
 | D8 | Remove the second of two articles with identical bodies (meg25a05.htm; meg23a04.htm is kept). | An article present twice could be assigned to both training and test data. | 1 article; 30 tokens |
 | D9 | A sentence ends at a standalone "።" token. "!" is not a sentence boundary. Titles are separate sentences. Punctuation tokens are kept with the tag PUNC. | "።" is the only reliable terminator: "?" does not occur and every "!" occurs inside a sentence. | not applicable |
 | D10 | Keep all 31 tags unchanged. | Rule 4. The four junk labels found in the raw file ("1", "1 298", "75", "::") are removed by D3 and D4 and are not tags. | 31 tags retained |
@@ -41,9 +41,9 @@ Resulting corpus (preliminary): 1,064 articles; 7,985 sentences; 204,008 tokens;
 1. Read and decode the file (D1). Remove the duplicate article (D8).
 2. For each title and each article body separately: correct control characters (D2), drop numeric
    lines (D3), retag punctuation-only tokens (D4), split attached punctuation (D5).
-3. Segment into sentences at "።" (D9). An unusable token that ends with "۔" or "።" also ends its sentence.
+3. Segment into sentences at "።" (D9). An unusable token that ends with "።" also ends its sentence.
 4. Remove every sentence that contains an unusable token (D6).
-5. Split multi-word tokens (D7).
+5. Split multi-word tokens (D7), then apply D4 and D5 to the resulting pieces.
 6. Assign sentence identifiers. After the article-level split, write the train, validation and test files.
 
 ## 5. Known limitations
