@@ -68,7 +68,8 @@ class SavedResultsTests(unittest.TestCase):
         validation = ROOT / "data" / "processed" / "validation.json"
         if not all(p.exists() for p in (table, config, train, validation)):
             raise unittest.SkipTest("tuning results not found; run python src/tune.py --save-final")
-        cls.saved = list(csv.DictReader(open(table, encoding="utf-8")))
+        with open(table, encoding="utf-8") as f:
+            cls.saved = list(csv.DictReader(f))
         cls.config = json.loads(config.read_text(encoding="utf-8"))
         cls.fresh = TU.evaluate_grid(load_records(train), load_records(validation))
 

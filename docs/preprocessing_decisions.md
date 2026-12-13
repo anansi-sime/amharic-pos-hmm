@@ -84,3 +84,13 @@ Two runs produce identical files (same SHA-256).
 
 - Obtain the official WIC tagset description for the report and for the GPAC annotation guidelines.
 - Obtain group confirmation of D6 and D7.
+
+## 9. Tokenisation of new text
+
+The tagger (`src/tagger.py`) tokenises new text with `src/tokenizer.py`, which applies the same rules as the
+preprocessing of the training data: control characters are removed (D2), tokens are separated by whitespace
+(D7), punctuation marks attached to the start or end of a word become separate tokens (D5), and a sentence
+ends at "።" (D9). The splitting of attached marks is a single function (`split_marks`) used by both
+`src/preprocess.py` and `src/tokenizer.py`. No letter normalisation is applied (D11).
+`tests/test_tokenizer.py` checks that writing the training and validation sentences out as plain text and
+tokenising them again returns exactly the same tokens.

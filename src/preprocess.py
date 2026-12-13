@@ -14,6 +14,7 @@ from pathlib import Path
 
 from inspect_data import (ATTACHABLE, DEFAULT_PATH, TAG_PATTERN, is_punct_only, parse_articles,
                           read_raw, split_lines)
+from tokenizer import is_control_char, split_marks
 
 # One word line of the corpus. `line` is its position in the raw file (used in the log).
 Token = namedtuple("Token", ["line", "word", "tag"])
@@ -65,8 +66,7 @@ def drop_duplicate_articles(articles, log):
 # ----------------------------------------------------------------------------------------
 # D2-D5: token-level cleaning
 # ----------------------------------------------------------------------------------------
-def is_control_char(ch):
-    return 0x80 <= ord(ch) <= 0x9F
+
 
 
 def fix_control_characters(token, log):
@@ -83,21 +83,14 @@ def fix_control_characters(token, log):
 def split_attached_marks(token, log, label="D5"):
     """D5: split punctuation marks glued to the start or end of a word into separate PUNC tokens.
 
-    The word keeps its tag. Tokens tagged PUNC, tokens with spaces, empty tokens and
-    punctuation-only tokens are returned unchanged.
+    The word keeps its tag. Tokens tagged PUNC are returned unchanged; the splitting rule itself
+    (tokenizer.split_marks) is shared with the tagger's tokenizer.
     """
-    word = token.word
-    if token.tag == "PUNC" or " " in word or word == "" or is_punct_only(word):
+    if token.tag == "PUNC":
         return [token]
-    if word[0] not in ATTACHABLE and word[-1] not in ATTACHABLE:
+    lead, word, trail = split_marks(token.word)
+    if not lead and not trail:
         return [token]
-    lead, trail = "", ""
-    while word and word[0] in ATTACHABLE:
-        lead += word[0]
-        word = word[1:]
-    while word and word[-1] in ATTACHABLE:
-        trail = word[-1] + trail
-        word = word[:-1]
     log.record(f"{label} split attached marks: tokens split", token.line)
     log.record(f"{label} split attached marks: PUNC tokens created", n=len(lead) + len(trail))
     if "።" in trail:

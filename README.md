@@ -58,6 +58,10 @@ Windows notes:
     python src/preprocess.py      # clean the raw corpus -> data/processed/all_sentences.json
     python src/split_data.py      # article-level split -> train, validation and test files
     python -m unittest discover -s tests -v
+    python src/tune.py --save-final    # choose alpha and k on validation, train and save the model in models/
+    python src/tagger.py "ተማሪዎች በትምህርት ቤት ውስጥ ያነባሉ።"      # tag a sentence with the saved model
+    python src/tagger.py --file data/demo/demo_sentences.txt --csv results/evaluation/inference_examples.csv
+    python src/tagger.py                # interactive mode
 
 ## Team
 To be filled in.
