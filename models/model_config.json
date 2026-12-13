@@ -1,0 +1,16 @@
+{
+  "alpha": 0.001,
+  "k": 1,
+  "n_tags": 31,
+  "vocabulary_size": 12213,
+  "numpy_version": "2.5.5",
+  "python_version": "3.12.3",
+  "train_file": "data/processed/train.json",
+  "train_file_sha256": "ece7ec796541002f8547bbc4b4cbc2ef09b89730642d6366a6b72ec62d300ca6",
+  "n_sentences": 6392,
+  "n_tokens": 163359,
+  "selected_on": "validation token accuracy",
+  "validation_accuracy_percent": 79.7841,
+  "validation_known_accuracy_percent": 88.6527,
+  "validation_unknown_accuracy_percent": 32.9393
+}
