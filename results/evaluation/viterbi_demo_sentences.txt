@@ -1,0 +1,35 @@
+TAGGED EXAMPLE SENTENCES (validation subset; gold tags shown for comparison)
+======================================================================
+
+Sentence 2039 (title of tik26a4.htm), 6 words, 0 unknown, log P(W, T) = -43.42
+word                  predicted  gold       status
+በሀድያ                  NP         NP         correct
+ዞን                    N          N          correct
+የመራጮች                 NP         NP         correct
+ምዝገባ                  N          N          correct
+ተጀመረ                  V          V          correct
+።                     PUNC       PUNC       correct
+6 of 6 tags equal the gold tags
+
+Sentence 3909 (title of tah09a5.htm), 6 words, 1 unknown, log P(W, T) = -33.66
+word                  predicted  gold       status
+አንድ                   NUMCR      NUMCR      correct
+የአሜሪካን                NP         NP         correct
+ዶላር                   N          N          correct
+በ8.5575               VP         NUMP       UNK, differs
+ተሸጠ                   V          V          correct
+።                     PUNC       PUNC       correct
+5 of 6 tags equal the gold tags
+
+Sentence 57 (title of mes03a5.htm), 9 words, 5 unknown, log P(W, T) = -46.48
+word                  predicted  gold       status
+አሮጌ                   NP         ADJ        UNK, differs
+ጸረ-አውሮፕላን             N          N          UNK, correct
+ሚሳይል                  VP         N          UNK, differs
+በሞቃዲሾ                 NP         NP         correct
+ፈንድቶ                  N          V          UNK, differs
+14                    NUMCR      NUMCR      correct
+ሰዎች                   N          N          correct
+ሞቱ                    V          V          UNK, correct
+።                     PUNC       PUNC       correct
+6 of 9 tags equal the gold tags

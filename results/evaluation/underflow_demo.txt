@@ -1,0 +1,29 @@
+UNDERFLOW DEMONSTRATION
+======================================================================
+Smallest positive normal float64: 2.225e-308; smallest subnormal: 5e-324. Below this, a product is 0.0.
+Test sequence: the first 9 validation sentences written one after the other (214 tokens).
+
+ tokens    log P(W,T)   about 10^    raw product of the probabilities
+     10        -56.81       -24.7                        2.125819e-25
+     25       -164.92       -71.6                        2.388192e-72
+     50       -333.75      -144.9                       1.128896e-145
+    100       -669.95      -291.0                       1.106075e-291
+    140       -940.00      -408.2                        0.000000e+00
+    150      -1003.38      -435.8                        0.000000e+00
+    160      -1062.06      -461.2                        0.000000e+00
+    175      -1165.88      -506.3                        0.000000e+00
+    214      -1465.47      -636.4                        0.000000e+00
+
+Whole sequence (214 tokens):
+  raw product of the probabilities : 0.0
+  log score (sum of logarithms)    : -1465.4664
+  average log probability per token: -6.848
+
+Viterbi on raw probabilities (no logarithms) for the same sequence:
+  all scores become 0.0 from position 111
+  tags equal to the gold tags: 85 of 214 (39.7%)
+Viterbi in log space for the same sequence:
+  tags equal to the gold tags: 166 of 214 (77.6%)
+
+Conclusion: the sum of logarithms stays in a safe range, while the product of probabilities reaches 0.0 and
+makes every candidate path look equally bad.
